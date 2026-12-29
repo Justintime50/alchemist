@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v4.0.1 (2026-12-29)
+
+- Fixes `brew doctor` failures being reported as successful during `--update`, because the result check looked at the `brew cleanup` result instead
+- Fixes the "Alcehmist" typo in the README
+- Bumps CI actions and golangci-lint
+
 ## v4.0.0 (2025-11-13)
 
 - Removes the `--force` flag and no longer checks with `brew doctor` before allowing a backup since all we do is list installed formula and save to a Brewfile anyway, checking with doctor was unecessary and slowed down this operation
