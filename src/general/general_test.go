@@ -2,19 +2,24 @@ package general
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/justintime50/mockcmd"
 )
 
 func TestSetupDir(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	setupDir := SetupDir("mock-directory")
-	if setupDir == "/alchemist/mock-directory" {
-		t.Errorf("setupDir did not concatenate the homedir to the app path, got: %s", setupDir)
+	wanted := filepath.Join(home, "alchemist", "mock-directory")
+	if setupDir != wanted {
+		t.Errorf("SetupDir did not build the app path inside the home directory, got: %s, wanted: %s", setupDir, wanted)
 	}
-	// Tear down the mocked directory
-	// TODO: in a perfect world, we'd actually mock this and not commit to disk and remove
-	_ = os.Remove(setupDir)
+	if info, err := os.Stat(setupDir); err != nil || !info.IsDir() {
+		t.Errorf("SetupDir did not create the directory %s: %v", setupDir, err)
+	}
 }
 
 func TestRunCommandSuccess(t *testing.T) {
