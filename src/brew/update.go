@@ -8,7 +8,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/Justintime50/alchemist/v4/src/general"
+	"github.com/Justintime50/alchemist/v5/src/general"
 	"github.com/justintime50/mockcmd"
 )
 

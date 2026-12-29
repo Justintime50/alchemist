@@ -12,11 +12,11 @@ import (
 func fakeBrew(t *testing.T, failOn ...string) string {
 	t.Helper()
 	home := t.TempDir()
-	setenv(t, "HOME", home)
-	setenv(t, "USERPROFILE", home)
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	calls := home + "/brew-calls.log"
-	setenv(t, "ALCHEMIST_FAKE_CALLS", calls)
-	setenv(t, "ALCHEMIST_FAKE_FAIL", strings.Join(failOn, ","))
+	t.Setenv("ALCHEMIST_FAKE_CALLS", calls)
+	t.Setenv("ALCHEMIST_FAKE_FAIL", strings.Join(failOn, ","))
 	original := execCommand
 	execCommand = fakeExecCommand
 	t.Cleanup(func() { execCommand = original })
@@ -56,18 +56,4 @@ func TestFakeBrewProcess(t *testing.T) {
 	}
 	fmt.Println("fake brew", call)
 	os.Exit(0)
-}
-
-// setenv sets an environment variable for the test and restores it afterwards (t.Setenv needs Go 1.17)
-func setenv(t *testing.T, key string, value string) {
-	t.Helper()
-	original, ok := os.LookupEnv(key)
-	_ = os.Setenv(key, value)
-	t.Cleanup(func() {
-		if ok {
-			_ = os.Setenv(key, original)
-		} else {
-			_ = os.Unsetenv(key)
-		}
-	})
 }

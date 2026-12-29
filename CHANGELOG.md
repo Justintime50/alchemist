@@ -1,7 +1,9 @@
 # CHANGELOG
 
-## v4.0.1 (2026-12-29)
+## v5.0.0 (2026-12-29)
 
+- BREAKING: Drops support for Go versions below 1.27
+- Updates the module path to `github.com/Justintime50/alchemist/v5`
 - Fixes `brew doctor` failures being reported as successful during `--update`, because the result check looked at the `brew cleanup` result instead
 - Fixes the "Alcehmist" typo in the README
 - Bumps CI actions and golangci-lint
