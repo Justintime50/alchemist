@@ -7,7 +7,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/Justintime50/alchemist/v4/src/general"
+	"github.com/Justintime50/alchemist/v5/src/general"
 )
 
 // Backup backs up your Chocolatey instance

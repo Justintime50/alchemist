@@ -41,7 +41,7 @@ Alchemist can backup your entire Homebrew (macOS and Linux) or Chocolatey (Windo
 alchemist --backup
 ```
 
-If you run into troubles backing up your Homebrew instance, it's recommended to try running Alcehmist with the `--update` flag first.
+If you run into troubles backing up your Homebrew instance, it's recommended to try running Alchemist with the `--update` flag first.
 
 ## Alchemist Update
 

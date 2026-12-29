@@ -6,8 +6,8 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/Justintime50/alchemist/v4/src/brew"
-	"github.com/Justintime50/alchemist/v4/src/choco"
+	"github.com/Justintime50/alchemist/v5/src/brew"
+	"github.com/Justintime50/alchemist/v5/src/choco"
 )
 
 // main function that accepts CLI args to invoke different functionality
@@ -19,7 +19,7 @@ func main() {
 		flag.Parse()
 
 		if *version {
-			fmt.Println("Alchemist version v4.0.0")
+			fmt.Println("Alchemist version v5.0.0")
 			return
 		}
 		if *chocoUpdate {
@@ -37,7 +37,7 @@ func main() {
 		flag.Parse()
 
 		if *version {
-			fmt.Println("Alchemist version v4.0.0")
+			fmt.Println("Alchemist version v5.0.0")
 			return
 		}
 		if *brewUpdate {

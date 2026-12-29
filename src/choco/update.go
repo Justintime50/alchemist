@@ -6,8 +6,12 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/Justintime50/alchemist/v4/src/general"
+	"github.com/Justintime50/alchemist/v5/src/general"
+	"github.com/justintime50/mockcmd"
 )
+
+// execCommand is the command constructor used to run choco, swapped out in tests
+var execCommand mockcmd.ExecContext = exec.Command
 
 // Update updates your Chocolatey instance
 func Update() {
@@ -18,7 +22,7 @@ func Update() {
 	fmt.Println("Alchemist is updating choco...")
 	fmt.Println("This could take some time.")
 
-	update, updateErr := general.RunCommand(exec.Command, "choco", []string{"upgrade", "all", "-y"})
+	update, updateErr := general.RunCommand(execCommand, "choco", []string{"upgrade", "all", "-y"})
 	if update != nil {
 		fmt.Println("Alchemist updated choco!")
 		log.Printf("choco update: %s", update)

@@ -1,6 +1,6 @@
-module github.com/Justintime50/alchemist/v4
+module github.com/Justintime50/alchemist/v5
 
-go 1.16
+go 1.27
 
 require (
 	github.com/justintime50/mockcmd v0.4.0
