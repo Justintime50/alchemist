@@ -40,12 +40,12 @@ func TestFakeChocoProcess(t *testing.T) {
 func runUpdate(t *testing.T, fail bool) (string, int, string) {
 	t.Helper()
 	home := t.TempDir()
-	t.Setenv("HOME", home)
-	t.Setenv("USERPROFILE", home)
+	setenv(t, "HOME", home)
+	setenv(t, "USERPROFILE", home)
 	calls := home + "/choco-calls.log"
-	t.Setenv("ALCHEMIST_FAKE_CALLS", calls)
+	setenv(t, "ALCHEMIST_FAKE_CALLS", calls)
 	if fail {
-		t.Setenv("ALCHEMIST_FAKE_FAIL", "1")
+		setenv(t, "ALCHEMIST_FAKE_FAIL", "1")
 	}
 	cmd := exec.Command(os.Args[0], "-test.run=TestUpdateProcess")
 	cmd.Env = append(os.Environ(), "ALCHEMIST_UPDATE_PROCESS=1")
@@ -89,4 +89,18 @@ func TestUpdateFailure(t *testing.T) {
 	if !strings.Contains(out, "Alchemist could not update choco") {
 		t.Errorf("Update did not report the choco failure, got: %s", out)
 	}
+}
+
+// setenv sets an environment variable for the test and restores it afterwards (t.Setenv needs Go 1.17)
+func setenv(t *testing.T, key string, value string) {
+	t.Helper()
+	original, ok := os.LookupEnv(key)
+	_ = os.Setenv(key, value)
+	t.Cleanup(func() {
+		if ok {
+			_ = os.Setenv(key, original)
+		} else {
+			_ = os.Unsetenv(key)
+		}
+	})
 }

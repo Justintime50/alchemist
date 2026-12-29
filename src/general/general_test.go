@@ -10,8 +10,8 @@ import (
 
 func TestSetupDir(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("HOME", home)
-	t.Setenv("USERPROFILE", home)
+	setenv(t, "HOME", home)
+	setenv(t, "USERPROFILE", home)
 	setupDir := SetupDir("mock-directory")
 	wanted := filepath.Join(home, "alchemist", "mock-directory")
 	if setupDir != wanted {
@@ -46,4 +46,18 @@ func TestMockProcessFailure(t *testing.T) {
 		return
 	}
 	os.Exit(1)
+}
+
+// setenv sets an environment variable for the test and restores it afterwards (t.Setenv needs Go 1.17)
+func setenv(t *testing.T, key string, value string) {
+	t.Helper()
+	original, ok := os.LookupEnv(key)
+	_ = os.Setenv(key, value)
+	t.Cleanup(func() {
+		if ok {
+			_ = os.Setenv(key, original)
+		} else {
+			_ = os.Unsetenv(key)
+		}
+	})
 }
