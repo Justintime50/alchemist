@@ -2,7 +2,6 @@ package general
 
 import (
 	"os"
-	"path/filepath"
 	"testing"
 
 	"github.com/justintime50/mockcmd"
@@ -13,7 +12,7 @@ func TestSetupDir(t *testing.T) {
 	setenv(t, "HOME", home)
 	setenv(t, "USERPROFILE", home)
 	setupDir := SetupDir("mock-directory")
-	wanted := filepath.Join(home, "alchemist", "mock-directory")
+	wanted := home + "/alchemist/mock-directory"
 	if setupDir != wanted {
 		t.Errorf("SetupDir did not build the app path inside the home directory, got: %s, wanted: %s", setupDir, wanted)
 	}
