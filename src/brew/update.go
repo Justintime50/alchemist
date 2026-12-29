@@ -9,7 +9,11 @@ import (
 	"strings"
 
 	"github.com/Justintime50/alchemist/v4/src/general"
+	"github.com/justintime50/mockcmd"
 )
+
+// execCommand is the command constructor used to run brew, swapped out in tests
+var execCommand mockcmd.ExecContext = exec.Command
 
 // Update updates your Homebrew instance
 func Update(greedy bool) {
@@ -20,7 +24,7 @@ func Update(greedy bool) {
 	fmt.Println("Alchemist is updating brew...")
 	fmt.Println("This could take some time and may prompt for your password.")
 
-	update, updateErr := general.RunCommand(exec.Command, "brew", []string{"update"})
+	update, updateErr := general.RunCommand(execCommand, "brew", []string{"update"})
 	if update != nil {
 		fmt.Println("Alchemist updated brew!")
 		log.Printf("brew update: %s", update)
@@ -31,7 +35,7 @@ func Update(greedy bool) {
 	}
 
 	fmt.Println("Alchemist is upgrading brew packages...")
-	upgrade, upgradeErr := general.RunCommand(exec.Command, "brew", []string{"upgrade"})
+	upgrade, upgradeErr := general.RunCommand(execCommand, "brew", []string{"upgrade"})
 	if upgrade != nil {
 		fmt.Println("Alchemist upgraded brew packages!")
 		log.Printf("brew upgrade: %s", upgrade)
@@ -47,7 +51,7 @@ func Update(greedy bool) {
 		if greedy {
 			upgradeCaskCommand = []string{"upgrade", "--cask", "--greedy"}
 		}
-		upgradeCasks, upgradeCasksErr := general.RunCommand(exec.Command, "brew", upgradeCaskCommand)
+		upgradeCasks, upgradeCasksErr := general.RunCommand(execCommand, "brew", upgradeCaskCommand)
 		// Skip if no errors or if the cask cannot be updated due to having a manual installer
 		if upgradeCasks != nil || strings.Contains(fmt.Sprint(upgradeCasksErr), "installer manual") {
 			fmt.Println("Alchemist upgraded brew casks!")
@@ -60,7 +64,7 @@ func Update(greedy bool) {
 	}
 
 	fmt.Println("Alchemist is cleaning up brew...")
-	cleanup, cleanupErr := general.RunCommand(exec.Command, "brew", []string{"cleanup"})
+	cleanup, cleanupErr := general.RunCommand(execCommand, "brew", []string{"cleanup"})
 	if cleanup != nil {
 		fmt.Println("Alchemist cleaned brew!")
 		log.Printf("brew cleanup: %s", cleanup)
@@ -71,8 +75,8 @@ func Update(greedy bool) {
 	}
 
 	fmt.Println("Alchemist is checking with brew doctor...")
-	doctor, doctorErr := general.RunCommand(exec.Command, "brew", []string{"doctor"})
-	if cleanup != nil {
+	doctor, doctorErr := general.RunCommand(execCommand, "brew", []string{"doctor"})
+	if doctor != nil {
 		fmt.Println("Alchemist doctored brew!")
 		log.Printf("brew doctor: %s", doctor)
 	} else {
