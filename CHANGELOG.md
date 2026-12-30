@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v5.0.1 (2026-12-29)
+
+- Bumps `mockcmd` to v0.5.0
+
 ## v5.0.0 (2026-12-29)
 
 - BREAKING: Drops support for Go versions below 1.27

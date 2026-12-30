@@ -3,7 +3,7 @@ module github.com/Justintime50/alchemist/v5
 go 1.27
 
 require (
-	github.com/justintime50/mockcmd v0.4.0
+	github.com/justintime50/mockcmd v0.5.0
 	github.com/natefinch/lumberjack v2.0.0+incompatible
 )
 

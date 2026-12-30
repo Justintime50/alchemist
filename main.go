@@ -19,7 +19,7 @@ func main() {
 		flag.Parse()
 
 		if *version {
-			fmt.Println("Alchemist version v5.0.0")
+			fmt.Println("Alchemist version v5.0.1")
 			return
 		}
 		if *chocoUpdate {
@@ -37,7 +37,7 @@ func main() {
 		flag.Parse()
 
 		if *version {
-			fmt.Println("Alchemist version v5.0.0")
+			fmt.Println("Alchemist version v5.0.1")
 			return
 		}
 		if *brewUpdate {
